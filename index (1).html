@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SVJ Manpower Hiring Tracker</title>
+<meta name="description" content="Editable manpower hiring tracker">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#e8edf1;--card:#fff;--ink:#0d2233;--mute:#5d6f7c;--line:#d5dde4;--hero:#0d2b3e;--ex:#2f6f9f;--jn:#18a572;--pd:#f2a900;--op:#d9e0e6;--sur:#8a5cc7;--chip:#f3f6f8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a131a;--card:#13202a;--ink:#e6eef4;--mute:#8fa2b0;--line:#27384580;--hero:#061a26;--ex:#5aa0d3;--jn:#2fc693;--pd:#f5b83a;--op:#2a3b48;--sur:#b08df0;--chip:#1a2a36}}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Barlow,"Segoe UI",system-ui,sans-serif}
+h1,h2,.big,.nm,.pill{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif}
+.hero{background:var(--hero);color:#fff;padding:28px 16px 30px}
+.wrap{max-width:1120px;margin:0 auto}
+.hero .wrap{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.hero h1{font-size:34px;line-height:1.05;margin:0 0 6px;font-weight:700}
+.hero p{margin:0;color:#9fb6c6;max-width:420px}
+.ring{position:relative;width:150px;height:150px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font:700 38px/1 "Barlow Semi Condensed",sans-serif}.ring span{font-size:12px;color:#9fb6c6}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(104px,1fr));gap:10px;flex:1;min-width:280px;max-width:480px;margin-left:auto}.kp .hl{background:#f2a90030;box-shadow:inset 0 0 0 1px #f2a900}[hidden]{display:none!important}
+.kp div{background:#ffffff12;border-radius:8px;padding:10px 16px;min-width:104px}
+.kp b{display:block;font:700 28px/1.1 "Barlow Semi Condensed",sans-serif}.kp span{font-size:12.5px;color:#9fb6c6}
+main{padding:18px 16px 48px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+input,button{font:inherit;color:inherit}
+.bar input[type=search]{padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);min-width:180px}
+.chip,.btn{border:1px solid var(--line);background:var(--card);padding:7px 13px;border-radius:99px;cursor:pointer;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.btn.pri{background:var(--pd);border-color:var(--pd);color:#1a1200;font-weight:600;border-radius:8px}
+.btn.sm{border-radius:8px}
+.sp{flex:1}.sv{font-size:13px;color:var(--mute)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ex);outline-offset:1px}
+.lay{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
+@media(max-width:900px){.lay{grid-template-columns:1fr}.kp{margin-left:0;max-width:none}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.grid.ld{opacity:.5;pointer-events:none}
+.c{background:var(--card);border-radius:12px;padding:14px 14px 12px;border:1px solid var(--line);border-top:5px solid var(--sc)}
+.hd{display:flex;gap:6px;align-items:center}
+.nm{flex:1;min-width:0;font-size:21px;font-weight:700;border:0;background:none;padding:2px 4px;margin-left:-4px;border-radius:5px}
+.nm:hover,.un:hover{background:var(--chip)}
+.un{width:100%;border:0;background:none;color:var(--mute);font-size:13px;padding:1px 4px;margin:0 0 8px -4px;border-radius:5px}
+.x{border:0;background:none;color:var(--mute);cursor:pointer;font-size:13px;padding:4px 6px;border-radius:5px}
+.ask{display:flex;align-items:center;gap:8px;background:var(--chip);border:1px solid var(--line);border-left:4px solid var(--pd);border-radius:8px;padding:7px 10px;margin:6px 0 8px;font-size:14px;font-weight:500}.ask span{flex:1}.ask button{border:0;border-radius:6px;padding:5px 14px;font-weight:600;cursor:pointer}.ask .y{background:#c0392b;color:#fff}.ask .n{background:var(--line);color:var(--ink)}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:1px 10px;border-radius:99px;background:var(--sc);color:#fff;margin-bottom:10px}
+.seg{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--op);margin-bottom:12px}
+.seg i{display:block;height:100%}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.f label{display:block;font-size:12.5px;color:var(--mute);margin-bottom:2px}
+.st{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--chip)}
+.st button{border:0;background:none;width:32px;height:34px;font-size:18px;cursor:pointer}
+.st button:hover{background:var(--line)}
+.st input{width:100%;min-width:0;text-align:center;border:0;background:var(--card);height:34px;font-weight:600;font-size:16px;-moz-appearance:textfield}
+.st input::-webkit-inner-spin-button{display:none}
+.op{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:baseline;color:var(--mute)}
+.op b{font:700 26px/1 "Barlow Semi Condensed",sans-serif;color:var(--ink)}
+.side{position:sticky;top:12px;display:grid;gap:14px}
+.pn{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.pn h2{font-size:18px;margin:0 0 12px}
+.g{margin:9px 0;font-size:14px}.g div{display:flex;justify-content:space-between}
+.g i{display:block;height:8px;border-radius:4px;background:var(--pd);margin-top:3px}
+.pp{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13.5px}.pp span{width:70px;color:var(--mute)}
+.pp i{display:block;height:22px;border-radius:5px;min-width:3px}.pp b{font-family:"Barlow Semi Condensed",sans-serif}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.lg{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--hero)}.lc{background:var(--card);border-radius:14px;padding:28px;width:100%;max-width:380px;display:grid;gap:12px}.lh{font-size:32px;margin:0;line-height:1.05}.lc h2{font-size:18px;margin:0;color:var(--mute)}.lc label{display:grid;gap:4px;font-size:13.5px;color:var(--mute)}.lc input{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--chip);font-size:16px;color:var(--ink)}.pwrap{position:relative;display:block}.pwrap input{width:100%;padding-right:46px}.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none;cursor:pointer;color:var(--mute);padding:7px;border-radius:6px;display:flex}.eye:hover{color:var(--ink)}.eye svg{width:20px;height:20px}
+.er{color:#c0392b;margin:0;min-height:1.2em;font-size:14px}.lk{border:0;background:none;color:var(--ex);cursor:pointer;padding:4px;font-size:14px}
+.em{grid-column:1/-1;text-align:center;color:var(--mute);padding:30px}
+</style>
+</head>
+<body>
+<section id="lg" class="lg" hidden><form id="lf" class="lc"><h1 class="lh">SVJ Manpower<br>hiring tracker</h1><h2 id="lt">Sign in</h2><label>Email<input id="em" type="email" required autocomplete="username"></label><label>Password<span class="pwrap"><input id="pw" type="password" required minlength="8" autocomplete="current-password"><button id="eye" class="eye" type="button" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label><p id="er" class="er" role="alert"></p><button id="sb" class="btn pri" type="submit">Sign in</button><button id="sw" class="lk" type="button">New here? Create an account</button></form></section>
+<div id="app" hidden>
+<header class="hero"><div class="wrap">
+  <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#ffffff22" stroke-width="12"/><circle id="rg" cx="60" cy="60" r="52" fill="none" stroke="#2fc693" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 327"/></svg><div><b id="pc">0%</b><span>of seats filled</span></div></div>
+  <div><h1>SVJ Manpower<br>hiring tracker</h1></div>
+  <div class="kp" id="kp"></div>
+</div></header>
+<main><div class="wrap">
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search position" aria-label="Search position">
+    <span id="chips"></span><span class="sp"></span>
+    <span class="sv" id="sv"></span>
+    <button class="btn pri" id="add">+ Add position</button>
+    <button class="btn sm" id="rs">Reset to original</button>
+    <span class="sv" id="who"></span><button class="btn sm" id="lo">Sign out</button>
+  </div>
+  <div class="lay">
+    <div class="grid ld" id="grid"></div>
+    <aside class="side">
+      <section class="pn"><h2>Biggest gaps</h2><div id="gaps"></div></section>
+      <section class="pn"><h2>Hiring pipeline</h2><div id="pipe"></div><p class="note" id="pn"></p></section>
+    </aside>
+  </div>
+</div></main>
+</div>
+<script>
+window.addEventListener("error",e=>{const l=document.getElementById("lg"),a=document.getElementById("app");if(l&&a&&a.hidden&&l.hidden){l.hidden=false;const m=document.getElementById("er");if(m)m.textContent="Page error: "+e.message}});
+const DEF=[["VMC","",18,0,0,0],["CNC","",10,0,0,0],["HBM","",2,0,0,0],["Line Quality","Jayam machine shop",6,1,1,1],["Laser","",12,4,2,2],["Bending","",9,2,2,1],["Welding","",0,7,0,0],["Robo Welding","",6,2,0,0],["NPD","",5,3,1,0],["PPC (Fresher)","",7,4,1,2],["Line Supervisor","",5,1,1,1],["PPC (DM)","",1,0,0,0],["Purchase & Stores","",4,2,2,2],["Operator - Turak Punch","",2,0,1,1]];
+const mk=()=>DEF.map(([n,u,r,e,h,j])=>({n,u,r,e,h,j}));
+const KEY="manpower-tracker-v1",$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let rows,doc=null,tm,armed=-1,flt="All",term="";
+rows=mk();
+const SC={"Not started":"#d9822b","In progress":"#2f6f9f",Complete:"#18a572",Surplus:"#8a5cc7"};
+const open=d=>d.r-d.e-d.j;
+const stat=d=>open(d)<0?"Surplus":open(d)===0?"Complete":(d.h+d.j>0?"In progress":"Not started");
+function render(){
+  const T=rows.reduce((a,d)=>{a.r+=d.r;a.e+=d.e;a.h+=d.h;a.j+=d.j;a.o+=Math.max(open(d),0);a.b+=Math.max(open(d)-Math.max(d.h-d.j,0),0);a.s+=Math.max(-open(d),0);a.f+=Math.min(d.e+d.j,d.r);return a},{r:0,e:0,h:0,j:0,o:0,b:0,s:0,f:0});
+  const pc=T.r?Math.round(T.f/T.r*100):0;
+  $("pc").textContent=pc+"%";$("rg").setAttribute("stroke-dasharray",(pc/100*327)+" 327");
+  $("kp").innerHTML=[["Required",T.r],["Existing",T.e],["Open seats",T.o],["Hired",T.h],["Joined",T.j],["Balance hirings",T.b]].map(([l,v])=>`<div class="${l==="Balance hirings"?"hl":""}"${l==="Balance hirings"?' title="Open seats not yet hired (open seats minus people hired but not yet joined)"':""}><b>${v}</b><span>${l}</span></div>`).join("");
+  $("chips").innerHTML=["All","Not started","In progress","Complete","Surplus"].map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c===flt}">${c}</button>`).join(" ");
+  const list=rows.map((d,i)=>({d,i})).filter(({d})=>d.n.toLowerCase().includes(term)&&(flt==="All"||stat(d)===flt));
+  $("grid").innerHTML=list.length?list.map(({d,i})=>{
+    const s=stat(d),o=open(d),pend=Math.max(Math.min(d.h-d.j,o),0),den=Math.max(d.r,d.e+d.j,1),w=v=>(v/den*100)+"%";
+    const fl=[["r","Required"],["e","Existing"],["h","Hired"],["j","Joined"]].map(([k,l])=>`<div class="f"><label>${l}</label><div class="st"><button data-a="-" data-k="${k}" data-i="${i}" aria-label="Decrease ${l}">−</button><input type="number" min="0" inputmode="numeric" value="${d[k]}" data-k="${k}" data-i="${i}" aria-label="${l}"><button data-a="+" data-k="${k}" data-i="${i}" aria-label="Increase ${l}">+</button></div></div>`).join("");
+    return `<article class="c" style="--sc:${SC[s]}"><div class="hd"><input class="nm" value="${esc(d.n)}" data-t="n" data-i="${i}" aria-label="Position name"><button class="x" data-a="del" data-i="${i}" aria-label="Remove ${esc(d.n)}">✕</button></div>${armed===i?`<div class="ask" role="alertdialog"><span>Is hiring finished for ${esc(d.n)}?</span><button class="y" data-a="yes" data-i="${i}">Yes</button><button class="n" data-a="no" data-i="${i}">No</button></div>`:""}<input class="un" value="${esc(d.u)}" placeholder="Unit or plant (optional)" data-t="u" data-i="${i}" aria-label="Unit"><span class="pill">${s}</span><div class="seg" title="Existing ${d.e}, joined ${d.j}, hired not joined ${pend}"><i style="width:${w(d.e)};background:var(--ex)"></i><i style="width:${w(d.j)};background:var(--jn)"></i><i style="width:${w(pend)};background:var(--pd)"></i></div><div class="nums">${fl}</div><div class="op"><span>${o<0?"Surplus":"Open to hire"}</span><b>${Math.abs(o)}</b></div></article>`}).join(""):'<p class="em">No positions match. Clear the search or pick All.</p>';
+  const gp=rows.filter(d=>open(d)>0).sort((a,b)=>open(b)-open(a)),mx=gp.length?open(gp[0]):1;
+  $("gaps").innerHTML=gp.length?gp.slice(0,7).map(d=>`<div class="g"><div><span>${esc(d.n)}</span><b>${open(d)}</b></div><i style="width:${open(d)/mx*100}%"></i></div>`).join(""):"<p class='note'>No open seats.</p>";
+  const pm=Math.max(T.o,T.h,T.j,1);
+  $("pipe").innerHTML=[["Open",T.o,"var(--pd)"],["Hired",T.h,"var(--ex)"],["Joined",T.j,"var(--jn)"]].map(([l,v,c])=>`<div class="pp"><span>${l}</span><i style="width:${v/pm*60}%;background:${c}"></i><b>${v}</b></div>`).join("");
+  $("pn").textContent=T.s?`Surplus of ${T.s} in some roles is not counted as open.`:"";
+}
+function say(t){$("sv").textContent=t}
+function save(){say("Saving…");clearTimeout(tm);tm=setTimeout(async()=>{try{const r=await fetch("/api/positions",{method:"PUT",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({rows})});if(r.status===401){showLogin();return}say(r.ok?"Saved":"Could not save. Check your connection.")}catch(e){say("Could not save. Check your connection.")}},500)}
+const num=v=>Math.max(0,Math.floor(Number(v))||0);
+const g=$("grid");
+g.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i,a=b.dataset.a;
+  if(a==="del"){armed=armed===i?-1:i;render();return}if(a==="no"){armed=-1;render();return}if(a==="yes"){rows.splice(i,1);armed=-1;render();save();return}
+  rows[i][b.dataset.k]=num(rows[i][b.dataset.k]+(a==="+"?1:-1));armed=-1;render();save()});
+g.addEventListener("change",e=>{const t=e.target,i=+t.dataset.i;if(isNaN(i))return;
+  if(t.dataset.t)rows[i][t.dataset.t]=t.value.trim()||(t.dataset.t==="n"?"Untitled":"");else rows[i][t.dataset.k]=num(t.value);
+  render();save()});
+$("chips").addEventListener("click",e=>{const c=e.target.dataset.c;if(c){flt=c;render()}});
+$("q").oninput=e=>{term=e.target.value.toLowerCase();render()};
+$("add").onclick=()=>{rows.unshift({n:"New position",u:"",r:1,e:0,h:0,j:0});flt="All";term="";$("q").value="";render();save();g.querySelector(".nm").select()};
+let rarm=false;
+$("rs").onclick=()=>{if(!rarm){rarm=true;$("rs").textContent="Click again to confirm";setTimeout(()=>{rarm=false;$("rs").textContent="Reset to original"},3500)}else{rows=mk();rarm=false;$("rs").textContent="Reset to original";render();save()}};
+render();
+const clean=x=>({n:String(x.n||""),u:String(x.u||""),r:num(x.r),e:num(x.e),h:num(x.h),j:num(x.j)});
+async function api(url,opt){try{const r=await fetch(url,{credentials:"same-origin",...opt});let d={};try{d=await r.json()}catch(e){}return{ok:r.ok,status:r.status,d}}catch(e){return{ok:false,status:0,d:{error:"Cannot reach the server. Check your internet and try again."}}}}
+const JH={"Content-Type":"application/json"};
+function showLogin(){$("app").hidden=true;$("lg").hidden=false}
+async function enter(user){$("lg").hidden=true;$("app").hidden=false;$("who").textContent=user.email;g.classList.add("ld");say("Loading…");
+  const r=await api("/api/positions");if(r.status===401){showLogin();return}
+  if(!r.ok){say("Could not load saved data. Refresh the page.");return}
+  rows=Array.isArray(r.d.rows)?r.d.rows.map(clean):mk();render();g.classList.remove("ld");say("Changes save automatically")}
+const EYE_ON=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>`,EYE_OFF=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg>`;
+function showPw(show){$("pw").type=show?"text":"password";const b=$("eye");b.innerHTML=show?EYE_OFF:EYE_ON;b.setAttribute("aria-label",show?"Hide password":"Show password");b.setAttribute("aria-pressed",String(show))}
+$("eye").onclick=()=>showPw($("pw").type==="password");
+let mode="login";
+$("sw").onclick=()=>{mode=mode==="login"?"register":"login";const l=mode==="login";$("lt").textContent=l?"Sign in":"Create account";$("sb").textContent=l?"Sign in":"Create account";$("sw").textContent=l?"New here? Create an account":"Already have an account? Sign in";$("pw").autocomplete=l?"current-password":"new-password";$("er").textContent=""};
+$("lf").onsubmit=async e=>{e.preventDefault();$("er").textContent="";$("sb").disabled=true;
+  const r=await api("/api/auth?action="+mode,{method:"POST",headers:JH,body:JSON.stringify({email:$("em").value,password:$("pw").value})});
+  $("sb").disabled=false;if(r.ok){$("pw").value="";showPw(false);enter(r.d.user)}else $("er").textContent=r.d.error||"Something went wrong. Try again."};
+$("lo").onclick=async()=>{await api("/api/auth?action=logout",{method:"POST",headers:JH,body:"{}"});rows=mk();showLogin()};
+(async()=>{const r=await api("/api/auth?action=me");if(r.ok)enter(r.d.user);else showLogin()})();
+setTimeout(()=>{if($("app").hidden&&$("lg").hidden)showLogin()},4000);
+</script>
+</body>
+</html>
